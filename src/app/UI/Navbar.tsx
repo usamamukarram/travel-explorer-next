@@ -1,5 +1,4 @@
 "use client";
-import React from "react";
 import {
   Disclosure,
   DisclosureButton,
@@ -9,11 +8,11 @@ import {
   MenuItem,
   MenuItems,
 } from "@headlessui/react";
-import { Bars3Icon, BellIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { NAVATIONMENU, ROUTES } from "../Util/CommonConstants";
 import Link from "next/link";
 const Navbar = () => {
-  const classNames = (...classes: any) => {
+  const classNames = (...classes: (string | false | undefined | null)[]) => {
     return classes.filter(Boolean).join(" ");
   };
   return (

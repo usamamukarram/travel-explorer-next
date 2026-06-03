@@ -1,5 +1,5 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { Auth } from "../Types/Types";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { Auth, User } from "../Types/Types";
 
 const initialState: Auth = {
   user: null,
@@ -10,7 +10,7 @@ const loginSlice = createSlice({
   name: "Auth",
   initialState,
   reducers: {
-    login(state, action) {
+    login(state, action: PayloadAction<User>) {
       console.log("🚀 ~ login ~ action:", action);
       state.user = action.payload;
       state.isloggedIn = true;

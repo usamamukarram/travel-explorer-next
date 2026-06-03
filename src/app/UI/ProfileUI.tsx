@@ -1,23 +1,21 @@
 "use client";
-import React from "react";
+import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import { RootState } from "../store/Store";
 import { useRouter } from "next/navigation";
 import { ROUTES } from "../Util/CommonConstants";
 
-const ProfileUI = () => {
-  const navigate = useRouter();
-  interface Rating {
-    place: string;
-    rating: number;
-  }
+interface Rating {
+  place: string;
+  rating: number;
+}
 
-  interface Comment {
-    place: string;
-    comment: string;
-  }
+interface Comment {
+  place: string;
+  comment: string;
+}
 
-  interface UserInfoType {
+interface UserInfoType {
     email: string;
     password: string;
     username: string;
@@ -26,7 +24,10 @@ const ProfileUI = () => {
     phone: string;
     ratings: Rating[];
     comments: Comment[];
-  }
+}
+
+const ProfileUI = () => {
+  const navigate = useRouter();
 
   const userData = {
     avatar: "https://github.com/shadcn.png",
@@ -41,15 +42,23 @@ const ProfileUI = () => {
       { place: "Berlin", comment: "Great history!" },
     ],
   };
-  const user: any = useSelector((state: RootState) => state.auth.user) || null;
+  const user = useSelector((state: RootState) => state.auth.user);
+
+  useEffect(() => {
+    if (!user) {
+      navigate.push(ROUTES.login.route);
+    }
+  }, [user, navigate]);
+
   if (!user) {
-    navigate.push(ROUTES.login.route);
+    return null;
   }
+
   const userInfo: UserInfoType = {
     ...userData,
     email: user.email,
-    username: user?.username,
-    password: user?.password,
+    username: user.username,
+    password: user.password,
   };
 
   return (
@@ -71,7 +80,7 @@ const ProfileUI = () => {
           <div className="bg-white shadow-md rounded-lg mt-6 p-6">
             <h5 className="text-lg font-semibold mb-4">Rating</h5>
             <ul className="space-y-2">
-              {userInfo.ratings.map((item: any, index: any) => (
+              {userInfo.ratings.map((item, index) => (
                 <li key={index} className="bg-gray-100 px-4 py-2 rounded ">
                   <strong>{item.place}</strong>{" "}
                   {"⭐".repeat(item.rating).padEnd(5, "☆")}
@@ -82,7 +91,7 @@ const ProfileUI = () => {
           <div className="bg-white shadow-md rounded-lg mt-6 p-6">
             <h5 className="text-lg font-semibold mb-4">Comment</h5>
             <ul className="space-y-2">
-              {userInfo.comments.map((item: any, index: any) => (
+              {userInfo.comments.map((item, index) => (
                 <li key={index} className="bg-gray-100 px-4 py-2 rounded ">
                   <strong>{item.place}:</strong> {item.comment}
                 </li>

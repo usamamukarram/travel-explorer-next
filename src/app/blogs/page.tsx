@@ -1,19 +1,9 @@
-import React from "react";
 import { blogList } from "../Types/Types";
 import BlogCard from "../UI/BlogCard";
+import blogData from "../blogs.json";
 
-const getBlogs = async () => {
-  const response = await fetch("http://localhost:3000/api/blogs", {
-    method: "get",
-    headers: {
-      "Content-Type": "application/json",
-    },
-  });
-  const data = await response.json();
-  return data;
-};
 const page = async () => {
-  const blogs = await getBlogs();
+  const blogs: blogList[] = blogData;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">

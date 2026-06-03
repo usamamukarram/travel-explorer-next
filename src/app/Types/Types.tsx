@@ -9,7 +9,7 @@ export interface User {
   password: string;
 }
 export interface Auth {
-  user: User[] | null;
+  user: User | null;
   isloggedIn: boolean;
 }
 export interface blogList {

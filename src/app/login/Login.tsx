@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Messages } from "../Util/CommonMessages";
 import { useDispatch, useSelector } from "react-redux";
 import { login } from "./loginSlice";
@@ -17,8 +17,8 @@ const Login = () => {
     if (isloggedIn) {
       navigate.push(ROUTES.home.route);
     }
-  });
-  const handleLogin = async (event: React.FormEvent<HTMLFormElement>) => {
+  }, [isloggedIn, navigate]);
+  const handleLogin = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const formData = new FormData(event.target as HTMLFormElement);
@@ -100,6 +100,10 @@ const Login = () => {
                 />
               </div>
             </div>
+
+            {error ? (
+              <p className="text-sm text-red-500 text-center">{error}</p>
+            ) : null}
 
             <div>
               <button

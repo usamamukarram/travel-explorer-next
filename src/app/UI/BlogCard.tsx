@@ -1,5 +1,4 @@
 "use client";
-import React from "react";
 import { blogProps } from "../Types/Types";
 import Link from "next/link";
 

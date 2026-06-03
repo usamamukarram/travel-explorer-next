@@ -1,5 +1,3 @@
-import Image from "next/image";
-import Navbar from "./UI/Navbar";
 const getPosts = async () => {
   return [
     { id: 1, title: "Exploring the Mountains" },
